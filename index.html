@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сколько человеческих лет твоему питомцу?</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Сколько человеческих лет твоему питомцу?</h1>
+      <p class="subtitle">Узнай возраст кошки или собаки в пересчёте на человеческие годы</p>
+    </header>
+
+    <main class="main">
+      <form class="calculator" id="calculator" novalidate>
+        <section class="fieldset">
+          <fieldset class="pet-type">
+            <label class="pet-type-option">
+              <input type="radio" name="petType" value="cat" checked aria-label="Кошка">
+              <span class="pet-type-icon" aria-hidden="true">
+                <img src="assets/cat.png" alt="" width="56" height="56">
+              </span>
+            </label>
+            <label class="pet-type-option">
+              <input type="radio" name="petType" value="dog" aria-label="Собака">
+              <span class="pet-type-icon" aria-hidden="true">
+                <img src="assets/dog.png" alt="" width="56" height="56">
+              </span>
+            </label>
+          </fieldset>
+        </section>
+
+        <section class="fieldset dog-only" id="dogBreedSection" hidden>
+          <fieldset class="breed">
+            <legend>Размер породы</legend>
+            <p class="hint">Расчёт возраста собак зависит от размера: крупные породы стареют быстрее.</p>
+            <label class="radio-option">
+              <input type="radio" name="dogSize" value="small" id="dogSizeSmall">
+              <span class="radio-label">Мелкие (до 10 кг)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="dogSize" value="medium" id="dogSizeMedium" checked>
+              <span class="radio-label">Средние (10–25 кг)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="dogSize" value="large" id="dogSizeLarge">
+              <span class="radio-label">Крупные (более 25 кг)</span>
+            </label>
+          </fieldset>
+        </section>
+
+        <section class="fieldset">
+          <fieldset class="gender">
+            <legend>Пол питомца</legend>
+            <p class="hint">Нужен для подбора образа человека в результате.</p>
+            <label class="radio-option">
+              <input type="radio" name="petGender" value="male" id="petGenderMale" checked>
+              <span class="radio-label">Самец</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="petGender" value="female" id="petGenderFemale">
+              <span class="radio-label">Самка</span>
+            </label>
+          </fieldset>
+        </section>
+
+        <section class="fieldset">
+          <label class="input-group" for="petAge">
+            <span class="label">Возраст питомца</span>
+            <input type="number" id="petAge" name="petAge" min="0.1" max="30" step="0.1" value="3" placeholder="например, 2.5" required>
+            <span class="unit">лет</span>
+          </label>
+          <p class="hint">Можно ввести дробное значение, например 2.5 года.</p>
+        </section>
+
+        <button type="submit" class="btn-submit" id="btnSubmit">
+          Рассчитать и превратить в человека
+        </button>
+      </form>
+
+      <aside class="result" id="result" hidden aria-live="polite">
+        <div class="result-image-wrap" id="resultImageWrap" hidden>
+          <img id="resultImage" src="" alt="Образ в человеческом возрасте" loading="lazy">
+          <p class="result-image-credit">Фото: <a href="https://pixabay.com/" target="_blank" rel="noopener">Pixabay</a></p>
+        </div>
+        <div class="result-inner">
+          <p class="result-text" id="resultText"></p>
+          <p class="result-detail" id="resultDetail"></p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>Формулы основаны на современных рекомендациях ветеринаров. Кошки: 15 лет за первый год, +9 за второй, +4 за каждый последующий. Собаки: первый год = 15 лет, второй = +9 лет, далее — в зависимости от размера породы.</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
